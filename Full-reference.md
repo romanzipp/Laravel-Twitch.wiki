@@ -1,5 +1,7 @@
 ## Users
 
+`getAuthedUser(string $token = null)`
+
 `getUsers(array $parameters)`
 
 `getUserById(int $id, array $parameters = [])`
