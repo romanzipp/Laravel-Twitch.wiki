@@ -31,11 +31,11 @@ $topic = Twitch::webhookTopicUserFollowsUser(int $from, int $to);
 
 Offical Guide: [https://dev.twitch.tv/docs/api/webhooks-guide](https://dev.twitch.tv/docs/api/webhooks-guide)
 
-## 1. `POST` Client > Twitch
+### 1. `POST` Client > Twitch
 
 With this request, you tell Twitch to subscribe your client to a specific Webhook.
 
-## 2. `GET` Twitch > Client 
+### 2. `GET` Twitch > Client 
 
 Response GET Payload
 
@@ -46,10 +46,10 @@ hub.mode             subscribe
 hub.topic            https://api.twitch.tv/helix/streams?user_id=46327727
 ```
 
-## 3. Respond with `200` & given Challenge
+### 3. Respond with `200` & given Challenge
 
 You need to response to the previous GET request with `HTTP/1.1 200 OK` and the give `hub.challenge` as body payload.
 
-## 4. Receive your POST Webhooks
+### 4. Receive your POST Webhooks
 
 Twitch will now send you the default Webhook Events via POST request.
