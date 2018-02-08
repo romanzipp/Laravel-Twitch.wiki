@@ -21,7 +21,7 @@ $result = Twitch::unsubscribeWebhook(
 ## Generate Topic URLs
 
 ```php
-$topic = Twitch::webhookStreamMonitor(int $user);
+$topic = Twitch::webhookTopicStreamMonitor(int $user);
 $topic = Twitch::webhookTopicUserFollows(int $from);
 $topic = Twitch::webhookTopicUserGainsFollower(int $to);
 $topic = Twitch::webhookTopicUserFollowsUser(int $from, int $to);
