@@ -26,3 +26,27 @@ $topic = Twitch::webhookTopicUserFollows(int $from);
 $topic = Twitch::webhookTopicUserGainsFollower(int $to);
 $topic = Twitch::webhookTopicUserFollowsUser(int $from, int $to);
 ```
+
+# Twitch Webhook Flow
+
+Offical Guide: [https://dev.twitch.tv/docs/api/webhooks-guide](https://dev.twitch.tv/docs/api/webhooks-guide)
+
+## 1. `POST` Client > Twitch
+
+With this request, you tell Twitch to subscribe your client to a specific Webhook.
+
+## 2. `GET` Twitch > Client 
+
+Response GET Payload
+
+```
+hub.challenge        z54bvZt345guvGnJhReRTrioJZvft
+hub.lease_seconds    0
+hub.mode             subscribe
+hub.topic            https://api.twitch.tv/helix/streams?user_id=46327727
+```
+
+## 3. Respond with `200` & given Challenge
+
+You need to response to the previous GET request with `HTTP/1.1 200 OK
+`
