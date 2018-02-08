@@ -48,5 +48,8 @@ hub.topic            https://api.twitch.tv/helix/streams?user_id=46327727
 
 ## 3. Respond with `200` & given Challenge
 
-You need to response to the previous GET request with `HTTP/1.1 200 OK
-`
+You need to response to the previous GET request with `HTTP/1.1 200 OK` and the give `hub.challenge` as body payload.
+
+## 4. Receive your POST Webhooks
+
+Twitch will now send you the default Webhook Events via POST request.
