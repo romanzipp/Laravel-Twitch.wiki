@@ -22,8 +22,6 @@ Route::get('/', function (\romanzipp\Twitch\Twitch $twitch) {
 
 The new API does not include the user objects in endpoints like followers.
 
-For Example:
-
 ```json
 [
   {
@@ -39,4 +37,20 @@ You can just call the `insertUsers` method to insert all users.
 ```php
 $result = $twitch->getFollowsTo($userId);
 $result->insertUsers('from_id'); // Insert users identified by "from_id"
+```
+
+**New Result data:**
+
+```json
+[
+  {
+    "from_id": "123456",
+    "to_id": "654321",
+    "followed_at": "2018-01-01 12:00:00",
+    "user": {
+      "display_name": "HerrAusragend",
+      "login": "herrausragend"
+    }
+  }
+]
 ```
