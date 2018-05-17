@@ -27,7 +27,7 @@ For Example:
 ```json
 [
   {
-    "from_id": "123456"
+    "from_id": "123456",
     "to_id": "654321",
     "followed_at": "2018-01-01 12:00:00"
   }
