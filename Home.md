@@ -18,37 +18,25 @@ Route::get('/', function (\romanzipp\Twitch\Twitch $twitch) {
 });
 ```
 
-# Examples
+# Insert user objects
 
-## Get Bits Leaderboard with Users
+The new API does not include the user objects in endpoints like followers.
+
+For Example:
+
+```json
+[
+  {
+    "from_id": "123456"
+    "to_id": "654321",
+    "followed_at": "2018-01-01 12:00:00"
+  }
+]
+```
+
+You can just call the `insertUsers` method to insert all users.
 
 ```php
-public function index(Request $request, Twitch $twitch)
-{
-    $twitch->setToken(/* user token */);
-
-    // Get Bits data. We only receive a "user_id"
-
-    $bits = $twitch->getBitsLeaderboard()->data;
-
-    // Convert Bits data to an array of User Ids
-
-    $userIds = collect($bits)->map(function ($bit) {
-        return $bit->user_id;
-    })->toArray();
-
-    // Fetch the Users data
-
-    $users = collect($twitch->getUsersByIds($userIds)->data);
-
-    // Map the user to the Bits object
-
-    $bitsWithUsers = collect($bits)->map(function ($bit) use ($users) {
-
-        $bit->user = $users->where('id', $bit->user_id)->first();
-        return $bit;
-    });
-
-    return view('bits-leaderboard', compact('bitsWithUsers'));
-}
+$result = $twitch->getFollowsTo($userId);
+$result->insertUsers('from_id'); // Insert users identified by "from_id"
 ```
