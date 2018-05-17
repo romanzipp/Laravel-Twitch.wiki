@@ -48,6 +48,7 @@ $result->insertUsers('from_id'); // Insert users identified by "from_id"
     "to_id": "654321",
     "followed_at": "2018-01-01 12:00:00",
     "user": {
+      "id": "123456",
       "display_name": "HerrAusragend",
       "login": "herrausragend"
     }
