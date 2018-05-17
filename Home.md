@@ -27,13 +27,21 @@ public function index(Request $request, Twitch $twitch)
 {
     $twitch->setToken(/* user token */);
 
+    // Get Bits data. We only receive a "user_id"
+
     $bits = $twitch->getBitsLeaderboard()->data;
+
+    // Convert Bits data to an array of User Ids
 
     $userIds = collect($bits)->map(function ($bit) {
         return $bit->user_id;
     })->toArray();
 
+    // Fetch the Users data
+
     $users = collect($twitch->getUsersByIds($userIds)->data);
+
+    // Map the user to the Bits object
 
     $bitsWithUsers = collect($bits)->map(function ($bit) use ($users) {
 
